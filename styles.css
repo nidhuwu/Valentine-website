@@ -2,50 +2,116 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;          /* ✅ better than height: 100vh */
     margin: 0;
     background-color: #f9e3e3;
     font-family: 'Arial', sans-serif;
     flex-direction: column;
-  }
-  
-  .container {
+    padding: 20px;              /* ✅ prevents edge overflow on mobile */
+}
+
+.container {
     text-align: center;
-  }
-  
-  h1 {
+    width: 100%;                /* ✅ responsive width */
+    max-width: 420px;           /* ✅ mobile-friendly container */
+}
+
+h1 {
     font-size: 2.5em;
     color: #d32f2f;
-  }
-  
-  .buttons {
+}
+
+/* Greeting text */
+.greeting {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #ff5e78;
+}
+
+.buttons {
     margin-top: 20px;
-  }
-  
-  .yes-button {
+    display: flex;              /* ✅ align buttons properly */
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;            /* ✅ stack buttons on small screens */
+}
+
+.yes-button,
+.no-button {
     font-size: 1.5em;
     padding: 10px 20px;
-    margin-right: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.yes-button {
     background-color: #4caf50;
     color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-  
-  .no-button {
-    font-size: 1.5em;
-    padding: 10px 20px;
+}
+
+.no-button {
     background-color: #f44336;
     color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-  
-  .gif_container img {
+}
+
+.gif_container img {
     max-width: 100%;
     height: auto;
     border-radius: 10px;
     margin-top: 20px;
-  }
+}
+
+/* 📱 Mobile-specific adjustments */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8em;       /* ✅ smaller heading */
+    }
+
+    .greeting {
+        font-size: 1.4rem;
+    }
+
+    .yes-button,
+    .no-button {
+        width: 100%;            /* ✅ full-width buttons */
+        font-size: 1.2em;
+    }
+}
+
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;   /* clicks pass through */
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Keep content above hearts */
+.container {
+    position: relative;
+    z-index: 1;
+}
